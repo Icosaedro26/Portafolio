@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio</title>
+<link rel="stylesheet" href="config/colores.css">
+<link rel="stylesheet" href="config/typography.css">
+<style>
+:root{--w:1152px;--hh:56px}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:var(--fw-normal) var(--fs-body)/var(--lh-text) var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+img,video{display:block;max-width:100%}
+ul{list-style:none;padding:0}
+.wrap{max-width:var(--w);margin:auto;padding:0 1.5rem}
+.arr{display:inline-flex;align-items:center}
+.arr img{height:1em;width:auto;display:inline-block}
+/* barra superior */
+header{position:sticky;top:0;z-index:30;background:var(--bg2);border-bottom:1px solid var(--card);height:var(--hh)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:100%}
+.logo{font-size:var(--fs-logo);font-weight:var(--fw-light);letter-spacing:.03em}
+nav{display:flex;gap:1.6rem}
+nav a{font-size:var(--fs-nav);text-transform:uppercase;color:var(--tx)}
+nav a[aria-current]{color:var(--ac)}
+/* tipografía base */
+h1{font-size:var(--fs-h1);font-weight:var(--fw-title);line-height:var(--lh-title);letter-spacing:-.01em}
+h2{font-size:var(--fs-h2);font-weight:var(--fw-title);line-height:1.25}
+.lead{font-size:var(--fs-lead);color:var(--tx2);line-height:1.55}
+.small{font-size:var(--fs-small);color:var(--tx2)}
+.btn{display:inline-flex;gap:.6rem;align-items:center;background:var(--ac);color:var(--bg);padding:1rem 2rem;font-weight:var(--fw-title)}
+/* inicio */
+.hero{display:grid;grid-template-columns:3fr 2fr;min-height:calc(100vh - var(--hh))}
+.hero .pane{position:relative;background-color:var(--bg2);background-size:cover;background-position:center}
+.hero .pane::before{content:"";position:absolute;inset:0;background:rgba(var(--bg-rgb),var(--tinte-suave))}
+.hero .pane::before{z-index:1;pointer-events:none}
+.hero .txt{background-color:var(--bg)}
+.hero .txt::before{display:none}
+.hero .pane.img .box{position:absolute;inset:0}
+.hero .pane.img .box>*{width:100%;height:100%;object-fit:cover}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;padding:4rem 3rem 3rem max(1.5rem,calc((100vw - var(--w))/2 + 1.5rem))}
+.hero .in{position:relative}
+.hero .lead{max-width:48ch;margin-top:1rem}
+.hero .bio{max-width:54ch;margin:1.2rem 0 2rem;color:var(--tx2)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 2rem;margin-top:2.5rem;max-width:34rem}
+.stat b{display:block;font-size:var(--fs-stat);font-weight:var(--fw-light);line-height:1.1}
+.stat span{font-size:var(--fs-small);text-transform:uppercase;color:var(--tx2)}
+.home-tools{padding-top:3rem}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem;align-items:start}
+.tools h3{font-size:var(--fs-small);font-weight:var(--fw-normal);color:var(--tx2);margin-bottom:.4rem}
+.tools li{font-size:var(--fs-small)}
+/* proyectos */
+.page{padding:4rem 0}
+.page .lead{max-width:60ch;margin-top:1rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3rem 1.5rem;margin-top:3rem}
+.card{display:block}
+.card .thumb{aspect-ratio:4/3;background:var(--card);overflow:hidden}
+.card .thumb>*{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.card h2{display:flex;justify-content:space-between;gap:1rem;margin-top:1rem;font-size:var(--fs-h2)}
+.card .arrow{visibility:hidden}
+.card .meta{margin:.2rem 0 .4rem}
+.card p{font-size:var(--fs-small);color:var(--tx2)}
+/* único estado hover del sitio: tarjetas de la página Proyectos */
+.lista .card:hover h2,.lista .card:focus-visible h2{color:var(--tx2)}
+.lista .card:hover .arrow,.lista .card:focus-visible .arrow{visibility:visible}
+.lista .card:hover .thumb>*,.lista .card:focus-visible .thumb>*{transform:scale(1.04)}
+.lista .card:focus-visible{outline-offset:6px}
+@media(prefers-reduced-motion:reduce){.card .thumb>*{transition:none}}
+/* reservas de imagen */
+.ph{display:grid;place-items:center;width:100%;height:100%;min-height:120px;padding:1rem;text-align:center;background:var(--card);border:1px dashed var(--tx2);color:var(--tx2);font-size:var(--fs-small)}
+.ph b{display:block;color:var(--tx);font-weight:var(--fw-title)}
+/* proyecto individual */
+.back{display:inline-flex;gap:.6rem;align-items:center;font-size:var(--fs-small);color:var(--tx2);padding:2rem 0 1.5rem}
+.meta{font-size:var(--fs-small);color:var(--tx2)}
+.det h1{margin-bottom:.8rem;font-size:calc(var(--fs-h1)*.8)}
+.det .lead{margin:1.8rem 0 2.2rem}
+.field{margin-bottom:1.8rem}
+.field>.small{display:block;margin-bottom:.5rem}
+.field p{max-width:62ch}
+.dash li{display:flex;gap:.8rem;margin-bottom:.5rem}
+.dash li::before{content:"";flex:none;width:.9rem;border-top:1px solid var(--tx2);margin-top:.85em}
+.det .dash li::before{border-top-color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{background:var(--card);padding:.35rem .8rem;font-size:var(--fs-small)}
+.chip small{margin-left:.5rem;color:var(--tx2)}
+.nota{font-size:var(--fs-small);font-style:italic;color:var(--tx2)}
+.A .split{display:grid;grid-template-columns:5fr 6fr;gap:4rem;align-items:start}
+.B .det{max-width:900px;margin-top:2.5rem}
+.media{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem 1rem;align-items:start}
+.media figure{grid-column:span 12}
+.media figure.s,.media figure.v{grid-column:span 6}
+.B .media .v{grid-column:4 / span 6}
+.B .media .h.q-media{grid-column:span 6}
+.media .box{background:var(--card);overflow:hidden}
+.media .h .box{aspect-ratio:16/9}.media .s .box{aspect-ratio:1}.media .v .box{aspect-ratio:9/16}.media .w .box{aspect-ratio:32/9}.media .a .box{aspect-ratio:210/297}
+.media .n .box{aspect-ratio:16/9}.media .n .box.loaded{aspect-ratio:auto}
+.media .box>*{width:100%;height:100%;object-fit:cover}
+.media iframe{
+ border:0;
+ display:block;
+}
+.media .n .box.loaded>*{height:auto}
+.media figcaption{margin-top:.4rem;font-size:var(--fs-small);color:var(--tx2)}
+.clientes{margin-top:4rem}
+.ctitle{font-size:calc(var(--fs-h2)*1.3)}
+.cliente{padding-top:2rem;margin-top:2rem;border-top:1px solid var(--card)}
+.cliente h2{margin-bottom:.5rem}
+.cliente .desc{color:var(--tx2);max-width:62ch;margin-bottom:1.2rem}
+.more{margin-top:5rem;padding-top:2.5rem;border-top:1px solid var(--card)}
+.more .grid{margin-top:1.5rem}
+/* habilidades */
+.viewer{position:relative;height:calc(100dvh - var(--hh));min-height:420px;background:var(--bg2);overflow:hidden;cursor:grab;touch-action:none}
+.intro{position:absolute;top:1rem;left:1rem;z-index:2;max-width:26rem;padding:1rem 1.25rem;background:rgba(var(--bg-rgb),var(--tinte-caja));pointer-events:none}
+.intro h1{font-size:var(--fs-h2);margin-bottom:.3rem}
+.intro p{font-size:var(--fs-small);color:var(--tx2)}
+.viewer.full{position:fixed;inset:0;height:auto;margin:0;z-index:50}
+.viewer img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
+.ctrl{position:absolute;right:1rem;bottom:1rem;display:flex;gap:.5rem}
+.ctrl button{min-width:2.75rem;height:2.75rem;padding:0 .8rem;border:0;background:var(--card);color:var(--tx);font:var(--fw-title) var(--fs-small) var(--font);cursor:pointer}
+/* sobre mí */
+.about .item{padding:1.8rem 0;border-top:1px solid var(--card)}
+.about .item h2{margin:.2rem 0}
+.about ul{margin-top:.8rem}
+.cert{margin-top:1rem;height:70vh;min-height:420px}
+.cert object{width:100%;height:100%}
+/* pie */
+footer{margin-top:5rem;background:var(--bg2);border-top:1px solid var(--card);padding:2rem 0 2.5rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem 4rem;font-size:var(--fs-small)}
+footer span{display:block;color:var(--tx2)}
+@media(max-width:860px){.A .split{grid-template-columns:1fr;gap:2.5rem}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:1rem}.logo{display:none}header .wrap{justify-content:center}.hero{grid-template-columns:1fr}.hero .txt{padding:3rem 1.5rem}.hero .pane.img{min-height:45vh}.B .media .v{grid-column:span 12}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#/" id="logo"></a><nav id="nav"></nav></div></header>
+<main id="app"></main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script src="config/contacto.js"></script>
+<script src="config/textos.js"></script>
+<script src="config/proyectos.js"></script>
+<script>
+const T=TEXTOS,$=(s,r=document)=>r.querySelector(s),VID=/\.(mp4|webm|mov|ogv)$/i;
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const ph=t=>`<div class="ph"><span><b>${T.sitio.reserva}</b>${t}</span></div>`;
+
+/* une estructura (proyectos.js) + textos (textos.js) */
+const PROJECTS=PROYECTOS.map(p=>{const t=PROYECTOS_TXT[p.slug]||{},pie=t.pies||{},ct=t.clientes||{};
+ const mm=a=>a.map(([f,r,q,i,z])=>[f,r,q,i,pie[f]||'',z]);
+ return {...p,title:t.titulo||p.slug,cat:t.categoria||'',year:t.anio||'',short:t.resumen||'',p:t.problema||'',c:t.contribucion||[],h:t.herramientas||[],r:t.resultado||'',nota:t.nota||'',
+  media:mm(p.media),clientes:p.clientes&&p.clientes.map(c=>({...c,n:(ct[c.id]||{}).nombre||c.id,d:(ct[c.id]||{}).descripcion||'',media:mm(c.media)}))}});
+
+/* flecha PNG con respaldo de texto */
+function arrowEl(k){const s=el('span','arr');s.setAttribute('aria-hidden','true');const i=new Image();let n=0;
+ i.onerror=()=>{if(++n<ARROW_FILES.length)i.src=ARROW_FILES[n];else{i.remove();s.textContent={inicio:'→',tarjeta:'↗',volver:'←'}[k]}};
+ i.alt='';i.src=ARROW_FILES[0];i.style.transform=`rotate(${ARROW_ROT[k]||0}deg)`;s.append(i);return s}
+
+/* media: carga el archivo; si no existe deja el recuadro de reserva. .jpg y .jpeg se prueban entre sí */
+function loadMedia(box,src){
+ box.innerHTML=ph(src);
+
+ const isY=/youtube(?:-nocookie)?\.com\/embed\//i.test(src);
+ const isV=VID.test(src);
+ const isP=/\.pdf$/i.test(src);
+
+ const m=isY?el('iframe'):
+         isV?el('video'):
+         isP?el('object'):el('img');
+
+ const done=()=>{
+  box.innerHTML='';
+  box.append(m);
+  box.classList.add('loaded');
+ };
+
+ const start=()=>{
+  if(isY){
+   m.title='YouTube video player';
+   m.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+   m.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+   m.allowFullscreen=true;
+   m.loading='lazy';
+
+   done();
+   m.src=src;
+  }
+
+  else if(isP){
+   m.type='application/pdf';
+   m.data=src+'#toolbar=0&navpanes=0&scrollbar=0&view=FitH';
+   m.innerHTML=ph(src);
+   box.innerHTML='';
+   box.append(m);
+  }
+
+  else if(isV){
+   m.controls=true;
+   m.preload='metadata';
+   m.playsInline=true;
+   m.src=src+'#t=0.1';
+   m.onloadedmetadata=done;
+  }
+
+  else{
+   let alt=false;
+   m.alt='';
+   m.decoding='async';
+
+   m.onerror=()=>{
+    const a=src.replace(/\.(jpe?g)$/i,(x,e)=>
+     /^jpeg$/i.test(e)?'.jpg':'.jpeg'
+    );
+
+    if(!alt&&a!==src){
+     alt=true;
+     m.src=a;
+    }
+   };
+
+   m.onload=done;
+   m.src=src;
+  }
+ };
+
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{
+   if(es.some(e=>e.isIntersecting)){
+    io.disconnect();
+    start();
+   }
+  },{rootMargin:'800px'});
+
+  io.observe(box);
+ }
+ else start();
+}
+function figure(slug,[f,r,q,imp,cap]){
+ const mt=/^(\d+)x(\d+)(?:@(\d+))?$/.exec(r),
+ fg=el('figure',(mt?'x':r)+' q-'+q),
+ b=el('div','box');
+
+ if(mt){
+  fg.style.gridColumn='span '+(mt[3]||12);
+  b.style.aspectRatio=mt[1]+'/'+mt[2];
+ }
+
+ const src=/^https?:\/\//i.test(f)
+  ?f
+  :`media/${slug}/${f}`;
+
+ loadMedia(b,src);
+
+ fg.append(b);
+ if(cap)fg.append(el('figcaption',null,cap));
+ return fg;
+}
+function mediaBlock(p,list=p.media){const d=el('div','media');[...list].sort((a,b)=>a[3]-b[3]).forEach(m=>d.append(figure(p.slug,m)));return d}
+function clientGallery(slug,items){
+ const d=el('div','media'),L=[...items].sort((a,b)=>a[3]-b[3]),nv=L.filter(i=>i[1]==='v').length,nh=L.filter(i=>i[1]==='h').length,n=L.length;
+ if(L.length===2&&nv===1&&nh===1){ /* horizontal + vertical: misma altura, ocupan todo el ancho */
+  d.style.gridTemplateColumns=L[0][1]==='h'?'256fr 81fr':'81fr 256fr';
+  L.forEach(m=>{const f=figure(slug,m);f.style.gridColumn='auto';d.append(f)});return d}
+ L.forEach((m,i)=>{const f=figure(slug,m);if(m[1]==='h')f.style.gridColumn='span '+((nv||(n%2===1&&i===0))?12:6);d.append(f)});return d}
+const chips=a=>a.map(s=>{const [n,d]=s.split('|');return `<span class="chip">${n}${d?`<small>${d}</small>`:''}</span>`}).join('');
+function card(p){
+ const a=el('a','card');a.href=`#/proyecto/${p.slug}`;
+ const t=el('div','thumb');loadMedia(t,`media/${p.slug}/${p.cover}`);a.append(t);
+ const h=el('h2',null,`<span>${p.title}</span>`),ar=arrowEl('tarjeta');ar.classList.add('arrow');h.append(ar);a.append(h);
+ a.insertAdjacentHTML('beforeend',`<div class="meta">${p.cat}${p.year?' • '+p.year:''}</div><p>${p.short}</p>`);return a}
+
+const views={
+home(){const I=T.inicio,w=el('div'),r=el('section','hero');
+ r.innerHTML=`<div class="pane txt"><div class="in"><h1>${I.nombre}</h1>
+ <p class="lead">${I.subtitulo}</p><p class="bio">${I.bio}</p><span id="bt"></span>
+ <div class="stats">${I.metricas.map(([n,l])=>`<div class="stat"><b>${n==='#'?PROJECTS.length:n}</b><span>${l}</span></div>`).join('')}</div></div></div>
+ <div class="pane img"></div>`;
+ const hb=el('div','box');$('.pane.img',r).append(hb);loadMedia(hb,HERO);
+ const b=el('a','btn',`<span>${I.boton}</span>`);b.href='#/proyectos';b.append(arrowEl('inicio'));$('#bt',r).replaceWith(b);
+ const t=el('div','wrap home-tools');
+ t.innerHTML=`<div class="tools">${I.columnas.map(c=>`<div><h3>${c.titulo}</h3><ul>${c.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`;
+ w.append(r,t);return w},
+proyectos(){const r=el('section','page lista');
+ r.innerHTML=`<div class="wrap"><h1>${T.proyectos.titulo}</h1><p class="lead">${T.proyectos.intro}</p><div class="grid"></div></div>`;
+ [...PROJECTS].sort((a,b)=>a.orden-b.orden).forEach(p=>$('.grid',r).append(card(p)));return r},
+proyecto(slug){const p=PROJECTS.find(x=>x.slug===slug);if(!p)return views.proyectos();const L=T.proyecto;
+ const r=el('section','page '+p.layout);r.style.paddingTop='0';
+ const det=`<div class="det"><h1>${p.title}</h1><div class="meta">${p.cat}${p.year?' • '+p.year:''}</div>
+  <p class="lead">${p.p}</p>
+  <div class="field"><span class="small">${L.contribucion}</span><ul class="dash">${p.c.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div class="field"><span class="small">${L.herramientas}</span><div class="chips">${chips(p.h)}</div></div>
+  <div class="field"><span class="small">${L.resultado}</span><p>${p.r}</p></div>${p.nota?`<p class="nota">${p.nota}</p>`:''}</div>`;
+ const w=el('div','wrap'),bk=el('a','back');bk.href='#/proyectos';bk.append(arrowEl('volver'),el('span',null,L.volver));w.append(bk);
+ const zo=m=>m[5]||'side',Z=k=>p.media.filter(m=>zo(m)===k),hasZ=p.media.some(m=>m[5]);
+ const top=hasZ?Z('top'):[],bot=hasZ?Z('bottom'):[];
+ if(p.layout==='A'){
+  if(top.length)w.append(mediaBlock(p,top));
+  const s=el('div','split',det);if(top.length)s.style.marginTop='2.5rem';
+  s.append(mediaBlock(p,hasZ?Z('side'):p.media));w.append(s);
+  if(bot.length){const b=mediaBlock(p,bot);b.style.marginTop='2.5rem';w.append(b)}
+ }else{
+  const pre=hasZ?top:p.media,post=hasZ?p.media.filter(m=>zo(m)!=='top'):[];
+  if(pre.length)w.append(mediaBlock(p,pre));
+  w.insertAdjacentHTML('beforeend',det);if(!pre.length)$('.det',w).style.marginTop='0';
+  if(post.length){const b=mediaBlock(p,post);b.style.marginTop='3rem';w.append(b)}
+ }
+ if(p.clientes){const cs=el('div','clientes',`<h2 class="ctitle">${L.porCliente}</h2>`);
+  p.clientes.forEach(c=>{const sc=el('section','cliente',`<h2>${c.n}</h2><p class="desc">${c.d}</p>`);sc.append(clientGallery(p.slug,c.media));cs.append(sc)});w.append(cs)}
+ const otros=PROJECTS.filter(x=>x!==p).sort(()=>Math.random()-.5).slice(0,2);
+ const m=el('div','more',`<h2>${L.masProyectos}</h2><div class="grid"></div>`);otros.forEach(o=>$('.grid',m).append(card(o)));
+ w.append(m);r.append(w);return r},
+habilidades(){const H=T.habilidades,r=el('section','skills');
+ r.innerHTML=`<div class="viewer" id="vw"><img id="st" alt="${H.alt}" width="7140" height="7140" src="${SKILL_SVG}"><div class="intro"><h1>${H.titulo}</h1><p>${H.texto}</p></div><div class="ctrl"><button data-z="1.4" aria-label="${H.acercar}">${H.acercar}</button><button data-z="0.7" aria-label="${H.alejar}">${H.alejar}</button><button data-z="0">${H.ajustar}</button><button id="fs">${H.pantallaCompleta}</button></div></div>`;
+ setTimeout(skillViewer,0);return r},
+'sobre-mi'(){const S=T.sobreMi,C=S.certificado,r=el('section','page about');
+ r.innerHTML=`<div class="wrap"><h1>${S.titulo}</h1><p class="lead">${S.intro}</p><div style="margin-top:3rem">
+ ${S.items.map(i=>`<div class="item"><span class="small">${i.etiqueta}${i.fecha?' • '+i.fecha:''}</span><h2>${i.titulo}</h2><ul class="dash">${i.puntos.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
+ <div class="item"><span class="small">${C.etiqueta}</span><h2>${C.titulo}</h2>
+ <div class="cert"><object data="${CERT_FESTO}" type="application/pdf"><div class="ph"><span><b>${C.reserva}</b>${CERT_FESTO}<br><a href="${CERT_FESTO}" style="text-decoration:underline">${C.abrir}</a></span></div></object></div></div></div></div>`;return r}
+};
+
+function skillViewer(){
+ const v=$('#vw'),im=$('#st');if(!v)return;let s=1,x=0,y=0,fit=1;const P=new Map();let d0=0,s0=1;
+ const ap=()=>im.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+ const reset=()=>{fit=Math.min(v.clientWidth,v.clientHeight)/7140;s=(typeof SKILL_VISTA!=='undefined'&&SKILL_VISTA==='cubrir')?Math.max(v.clientWidth,v.clientHeight)/7140:fit;x=(v.clientWidth-7140*s)/2;y=(v.clientHeight-7140*s)/2;ap()};
+ const zoom=(k,cx=v.clientWidth/2,cy=v.clientHeight/2)=>{const n=Math.min(Math.max(s*k,fit*.8),fit*16);k=n/s;x=cx-(cx-x)*k;y=cy-(cy-y)*k;s=n;ap()};
+ reset();addEventListener('resize',reset);
+ v.addEventListener('wheel',e=>{e.preventDefault();const b=v.getBoundingClientRect();zoom(e.deltaY<0?1.15:.87,e.clientX-b.left,e.clientY-b.top)},{passive:false});
+ v.addEventListener('pointerdown',e=>{if(e.target.closest('.ctrl'))return;P.set(e.pointerId,[e.clientX,e.clientY]);v.setPointerCapture(e.pointerId);if(P.size===2){const [a,b]=[...P.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1]);s0=s}});
+ v.addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;
+  if(P.size===1){x+=e.clientX-o[0];y+=e.clientY-o[1];P.set(e.pointerId,[e.clientX,e.clientY]);ap()}
+  else if(P.size===2){P.set(e.pointerId,[e.clientX,e.clientY]);const [a,b]=[...P.values()],bb=v.getBoundingClientRect();
+   zoom(s0*Math.hypot(a[0]-b[0],a[1]-b[1])/d0/s,(a[0]+b[0])/2-bb.left,(a[1]+b[1])/2-bb.top)}});
+ ['pointerup','pointercancel'].forEach(t=>v.addEventListener(t,e=>P.delete(e.pointerId)));
+ v.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>+b.dataset.z?zoom(+b.dataset.z):reset());
+ const fs=$('#fs'),H=T.habilidades;fs.onclick=()=>{v.classList.toggle('full');fs.textContent=v.classList.contains('full')?H.salir:H.pantallaCompleta;setTimeout(reset,50)};
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&v.classList.contains('full'))fs.click()});
+}
+
+function route(){
+ const [,page='',arg]=location.hash.replace('#','').split('/');
+ const app=$('#app');app.innerHTML='';
+ app.append(page===''?views.home():page==='proyecto'?views.proyecto(arg):(views[page]||views.home)());
+ document.querySelectorAll('#nav a').forEach(a=>{const h=a.getAttribute('href').slice(2).split('/')[0];
+  (h===page||(h===''&&page==='')||(h==='proyectos'&&page==='proyecto'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ $('footer').style.marginTop=page==='habilidades'?'0':'';scrollTo(0,0);
+}
+document.title=T.sitio.titulo;$('#logo').textContent=T.sitio.logo;
+$('#nav').innerHTML=`<a href="#/">${T.menu.inicio}</a><a href="#/proyectos">${T.menu.proyectos}</a><a href="#/habilidades">${T.menu.habilidades}</a><a href="#/sobre-mi">${T.menu.sobreMi}</a>`;
+$('#foot').innerHTML=`<div><b style="font-weight:var(--fw-title)">${CONTACTO.nombre}</b><span>${CONTACTO.ubicacion}</span></div>
+<div><span>${T.sitio.pie.telefono}</span><a href="tel:${CONTACTO.telefono.replace(/\s/g,'')}">${CONTACTO.telefono}</a></div>
+<div><span>${T.sitio.pie.correo}</span>${CONTACTO.correos.map(c=>`<a href="mailto:${c}" style="display:block">${c}</a>`).join('')}</div>`;
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
