@@ -1,0 +1,16 @@
+/* =====================================================================
+   PALETA DE COLORES — edita solo este archivo
+   ===================================================================== */
+:root{
+  --bg:   #09090C;   /* fondo principal */
+  --bg2:  #15151B;   /* fondo secundario (barra superior, pie, visor) */
+  --card: #252530;   /* tarjetas, chips, recuadros de reserva, líneas */
+  --tx:   #F1F0F5;   /* texto principal */
+  --tx2:  #A5A3B0;   /* texto secundario */
+  --ac:   #c65bcc;   /* acento: menú activo, guiones, botones */
+
+  /* Filtro oscuro sobre imágenes. --bg-rgb debe ser el mismo color de --bg en formato R,G,B */
+  --bg-rgb: 9,9,12;
+  --tinte-suave:  .25;  /* sobre la imagen sin texto */
+  --tinte-caja:   .75;  /* recuadro de texto en Habilidades */
+}

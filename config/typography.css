@@ -1,0 +1,43 @@
+/* =====================================================================
+   TIPOGRAFÍA — edita solo este archivo para cambiar fuentes y tamaños
+   ===================================================================== */
+
+/* 1) Fuente. Si usas Google Fonts, cambia el nombre en la URL y en --font.
+      Si usas archivos propios, borra el @import y descomenta @font-face
+      apuntando a assets/fonts/ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+/*
+@font-face{font-family:'MiFuente';src:url('../assets/fonts/MiFuente.woff2') format('woff2');font-weight:400;font-display:swap}
+*/
+
+:root{
+  --font: 'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+
+  /* 2) Tamaños (escritorio). Los de celular están abajo. */
+  --fs-logo:   1.25rem;   /* PORTAFOLIO (barra superior) */
+  --fs-nav:    .875rem;   /* enlaces de la barra */
+  --fs-h1:     3.5rem;    /* título de página / de proyecto */
+  --fs-h2:     1.5rem;    /* títulos de tarjeta, secciones */
+  --fs-lead:   1.25rem;   /* párrafo introductorio */
+  --fs-body:   1rem;      /* texto general */
+  --fs-small:  .875rem;   /* metadatos, etiquetas, chips */
+  --fs-stat:   2rem;      /* cifras de la portada */
+
+  /* 3) Pesos */
+  --fw-light: 300;
+  --fw-normal: 400;
+  --fw-title: 500;
+
+  /* 4) Interlineado */
+  --lh-title: 1.1;
+  --lh-text: 1.6;
+}
+
+@media (max-width:700px){
+  :root{
+    --fs-h1: 2.4rem;
+    --fs-h2: 1.3rem;
+    --fs-lead: 1.1rem;
+    --fs-stat: 1.6rem;
+  }
+}
