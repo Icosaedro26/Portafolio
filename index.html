@@ -4,10 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portafolio</title>
+  <!-- WhatsApp / Social Media Preview -->
+    <meta name="description" content="Proyectos de Ingeniería Industrial, diseño, automatización e innovación">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lucas Ocampo | Portafolio">
+    <meta property="og:description" content="Proyectos de Ingeniería Industrial, diseño, automatización e innovación">
+    <meta property="og:url" content="https://lucas-26-source.github.io/Portafolio/">
+
 <link rel="stylesheet" href="config/colores.css">
 <link rel="stylesheet" href="config/typography.css">
 <style>
-:root{--w:1152px;--hh:56px}
+/* Fuentes exclusivas: reemplaza estos archivos cuando agregues tus fuentes definitivas.
+   font1.ttf = PORTAFOLIO | font2.ttf = Ver proyectos */
+@font-face{font-family:'PortfolioTitleFont';src:url('assets/fonts/Segoe-UI-Loose.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'ProjectsButtonFont';src:url('assets/fonts/Montserrat-SemiBold-Loose.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+:root{--w:1152px;--hh:56px;--font-portfolio:'PortfolioTitleFont',var(--font);--font-projects-button:'ProjectsButtonFont',var(--font)}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--tx);font:var(--fw-normal) var(--fs-body)/var(--lh-text) var(--font);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -20,7 +31,8 @@ ul{list-style:none;padding:0}
 /* barra superior */
 header{position:sticky;top:0;z-index:30;background:var(--bg2);border-bottom:1px solid var(--card);height:var(--hh)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;height:100%}
-.logo{font-size:var(--fs-logo);font-weight:var(--fw-light);letter-spacing:.03em}
+.logo{font-size:var(--fs-logo);font-weight:var(--fw-light);letter-spacing:.03em;font-family:var(--font-portfolio)}
+.btn-label{font-family:var(--font-projects-button)}
 nav{display:flex;gap:1.6rem}
 nav a{font-size:var(--fs-nav);text-transform:uppercase;color:var(--tx)}
 nav a[aria-current]{color:var(--ac)}
@@ -29,7 +41,33 @@ h1{font-size:var(--fs-h1);font-weight:var(--fw-title);line-height:var(--lh-title
 h2{font-size:var(--fs-h2);font-weight:var(--fw-title);line-height:1.25}
 .lead{font-size:var(--fs-lead);color:var(--tx2);line-height:1.55}
 .small{font-size:var(--fs-small);color:var(--tx2)}
-.btn{display:inline-flex;gap:.6rem;align-items:center;background:var(--ac);color:var(--bg);padding:1rem 2rem;font-weight:var(--fw-title)}
+.btn{
+    position:relative;
+    display:inline-flex;
+    gap:.6rem;
+    align-items:center;
+    background:var(--ac);
+    color:var(--bg);
+    padding:1rem 4.5rem 1rem 2rem;
+    font-weight:var(--fw-title);
+    border-radius:30px;
+}
+.home-arrow{
+    position:absolute;
+    right:1rem;
+    top:50%;
+    transform:translateY(-50%);
+    width:2rem;
+    height:2rem;
+    border-radius:50%;
+    overflow:hidden;
+}
+
+.home-arrow img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
 /* inicio */
 .hero{display:grid;grid-template-columns:3fr 2fr;min-height:calc(100vh - var(--hh))}
 .hero .pane{position:relative;background-color:var(--bg2);background-size:cover;background-position:center}
@@ -37,7 +75,7 @@ h2{font-size:var(--fs-h2);font-weight:var(--fw-title);line-height:1.25}
 .hero .pane::before{z-index:1;pointer-events:none}
 .hero .txt{background-color:var(--bg)}
 .hero .txt::before{display:none}
-.hero .pane.img .box{position:absolute;inset:0}
+.hero .pane.img .box{position:absolute;inset:0;background:var(--card)}
 .hero .pane.img .box>*{width:100%;height:100%;object-fit:cover}
 .hero .txt{display:flex;flex-direction:column;justify-content:center;padding:4rem 3rem 3rem max(1.5rem,calc((100vw - var(--w))/2 + 1.5rem))}
 .hero .in{position:relative}
@@ -151,14 +189,14 @@ const PROJECTS=PROYECTOS.map(p=>{const t=PROYECTOS_TXT[p.slug]||{},pie=t.pies||{
  return {...p,title:t.titulo||p.slug,cat:t.categoria||'',year:t.anio||'',short:t.resumen||'',p:t.problema||'',c:t.contribucion||[],h:t.herramientas||[],r:t.resultado||'',nota:t.nota||'',
   media:mm(p.media),clientes:p.clientes&&p.clientes.map(c=>({...c,n:(ct[c.id]||{}).nombre||c.id,d:(ct[c.id]||{}).descripcion||'',media:mm(c.media)}))}});
 
-/* flecha PNG con respaldo de texto */
-function arrowEl(k){const s=el('span','arr');s.setAttribute('aria-hidden','true');const i=new Image();let n=0;
- i.onerror=()=>{if(++n<ARROW_FILES.length)i.src=ARROW_FILES[n];else{i.remove();s.textContent={inicio:'→',tarjeta:'↗',volver:'←'}[k]}};
- i.alt='';i.src=ARROW_FILES[0];i.style.transform=`rotate(${ARROW_ROT[k]||0}deg)`;s.append(i);return s}
+/* Flechas PNG: admite una lista alternativa para instancias específicas */
+function arrowEl(k,files=ARROW_FILES){const s=el('span','arr');s.setAttribute('aria-hidden','true');const i=new Image();let n=0;
+ i.onerror=()=>{if(++n<files.length)i.src=files[n];else{i.remove();s.textContent={inicio:'→',tarjeta:'↗',volver:'←'}[k]}};
+ i.alt='';i.src=files[0];i.style.transform=`rotate(${ARROW_ROT[k]||0}deg)`;s.append(i);return s}
 
-/* media: carga el archivo; si no existe deja el recuadro de reserva. .jpg y .jpeg se prueban entre sí */
+/* Media: muestra gris mientras carga; reserva solo si el archivo falla realmente */
 function loadMedia(box,src){
- box.innerHTML=ph(src);
+ box.innerHTML='';
 
  const isY=/youtube(?:-nocookie)?\.com\/embed\//i.test(src);
  const isV=VID.test(src);
@@ -172,6 +210,10 @@ function loadMedia(box,src){
   box.innerHTML='';
   box.append(m);
   box.classList.add('loaded');
+ };
+ const failed=()=>{
+  box.innerHTML=ph(src);
+  box.classList.remove('loaded');
  };
 
  const start=()=>{
@@ -200,6 +242,7 @@ function loadMedia(box,src){
    m.playsInline=true;
    m.src=src+'#t=0.1';
    m.onloadedmetadata=done;
+   m.onerror=failed;
   }
 
   else{
@@ -215,6 +258,8 @@ function loadMedia(box,src){
     if(!alt&&a!==src){
      alt=true;
      m.src=a;
+    }else{
+     failed();
     }
    };
 
@@ -275,9 +320,19 @@ home(){const I=T.inicio,w=el('div'),r=el('section','hero');
  <p class="lead">${I.subtitulo}</p><p class="bio">${I.bio}</p><span id="bt"></span>
  <div class="stats">${I.metricas.map(([n,l])=>`<div class="stat"><b>${n==='#'?PROJECTS.length:n}</b><span>${l}</span></div>`).join('')}</div></div></div>
  <div class="pane img"></div>`;
- const hb=el('div','box');$('.pane.img',r).append(hb);loadMedia(hb,HERO);
- const b=el('a','btn',`<span>${I.boton}</span>`);b.href='#/proyectos';b.append(arrowEl('inicio'));$('#bt',r).replaceWith(b);
- const t=el('div','wrap home-tools');
+
+const hb=el('div','box');$('.pane.img',r).append(hb);loadMedia(hb,HERO);
+
+const b=el('a','btn',`<span class="btn-label">${I.boton}</span>`);
+b.href='#/proyectos';
+
+const arrow=arrowEl('inicio',['assets/arrow2.png']);
+arrow.classList.add('home-arrow');
+b.append(arrow);
+
+$('#bt',r).replaceWith(b);
+const t=el('div','wrap home-tools');
+
  t.innerHTML=`<div class="tools">${I.columnas.map(c=>`<div><h3>${c.titulo}</h3><ul>${c.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`;
  w.append(r,t);return w},
 proyectos(){const r=el('section','page lista');
