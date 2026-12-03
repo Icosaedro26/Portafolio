@@ -24,7 +24,7 @@ const TEXTOS = {
     "sobreMi": "Sobre mí"
   },
   "inicio": {
-    "nombre": "Lucas Ocampo",
+    "nombre": "LUCAS OCAMPO",
     "subtitulo": "Ingeniería Industrial - Diseño - Automatización - Innovación",
     "bio": "Estudiante de 7.° ciclo de Ingeniería Industrial en la Universidad de Lima, del décimo superior, enfocado en innovación, automatización y tecnologías aplicadas. Tengo experiencia práctica en automatización de procesos y diseño digital. Actualmente estoy entre los coordinadores del Círculo de Estudios de Control Automático y Tecnologías Avanzadas (CECATA), a cargo de la capacitación en modelado 3D y circuitos embebidos y de la gestión de proyectos técnicos.",
     "boton": "Ver proyectos",

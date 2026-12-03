@@ -31,7 +31,7 @@ const PROYECTOS = [
 {slug:'doblador-de-polos', orden:1, layout:'A', cover:'cover.jpg',
  media:[['https://www.youtube.com/embed/B1Pxn7YkaxA','h','media',1],
         ['https://www.youtube.com/embed/3D-PPTCZfxQ','v','baja',2],
-        ['prueba-engranajes-servos,mp4','v','baja',3],
+        ['prueba-engranajes-servos.mp4','v','baja',3],
         ['animacion-engranajes.mp4','v','baja',4]]},
 
 {slug:'escenarios-virtuales', orden:5, layout:'A', cover:'3m/vista-general.jpg',
