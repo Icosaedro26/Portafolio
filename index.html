@@ -396,11 +396,32 @@ proyecto(slug){const p=PROJECTS.find(x=>x.slug===slug);if(!p)return views.proyec
 habilidades(){const H=T.habilidades,r=el('section','skills');
  r.innerHTML=`<div class="viewer" id="vw"><img id="st" alt="${H.alt}" width="7140" height="7140" src="${SKILL_SVG}"><div class="intro"><h1>${H.titulo}</h1><p>${H.texto}</p></div><div class="ctrl"><button data-z="1.4" aria-label="${H.acercar}">${H.acercar}</button><button data-z="0.7" aria-label="${H.alejar}">${H.alejar}</button><button data-z="0">${H.ajustar}</button><button id="fs">${H.pantallaCompleta}</button></div></div>`;
  setTimeout(skillViewer,0);return r},
-'sobre-mi'(){const S=T.sobreMi,C=S.certificado,r=el('section','page about');
+'sobre-mi'(){
+ const S=T.sobreMi,C=S.certificado,r=el('section','page about');
  r.innerHTML=`<div class="wrap"><h1>${S.titulo}</h1><p class="lead">${S.intro}</p><div style="margin-top:3rem">
  ${S.items.map(i=>`<div class="item"><span class="small">${i.etiqueta}${i.fecha?' • '+i.fecha:''}</span><h2>${i.titulo}</h2><ul class="dash">${i.puntos.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
  <div class="item"><span class="small">${C.etiqueta}</span><h2>${C.titulo}</h2>
- <div class="cert"><object data="${CERT_FESTO}" type="application/pdf"><div class="ph"><span><b>${C.reserva}</b>${CERT_FESTO}<br><a href="${CERT_FESTO}" style="text-decoration:underline">${C.abrir}</a></span></div></object></div></div></div></div>`;return r}
+ <div class="cert" id="festo-cert"></div>
+ </div></div></div>`;
+
+ const cert=$('#festo-cert',r);
+
+ if(window.matchMedia('(max-width: 768px)').matches){
+  const a=el('a','pdf-mobile-link',C.abrir);
+  a.href=CERT_FESTO;
+  a.target='_blank';
+  a.rel='noopener noreferrer';
+  cert.append(a);
+ }else{
+  const pdf=el('object');
+  pdf.type='application/pdf';
+  pdf.data=CERT_FESTO+'#toolbar=0&navpanes=0&scrollbar=0&view=FitH';
+  pdf.innerHTML=`<div class="ph"><span><b>${C.reserva}</b>${CERT_FESTO}<br><a href="${CERT_FESTO}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">${C.abrir}</a></span></div>`;
+  cert.append(pdf);
+ }
+
+ return r
+}
 };
 
 function skillViewer(){
